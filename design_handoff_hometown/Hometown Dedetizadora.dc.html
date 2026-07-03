@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Fundo limpo e aconchegante */
+      --bg:    #F7F5F0;
+      --bg1:   #FFFFFF;
+      --bg2:   #EFF0EB;
+      --bg3:   #E8F2EC;
+
+      /* Verde floresta — confiança, segurança, eco */
+      --g:     #1D5C3A;
+      --gm:    #2E7D54;
+      --gl:    #E6F3EC;
+      --gbdr:  rgba(29,92,58,.16);
+      --gdim:  rgba(29,92,58,.08);
+
+      /* Laranja — CTA, energia, urgência */
+      --o:     #D95F1A;
+      --ohi:   #E8701F;
+      --ol:    #FEF0E7;
+      --obdr:  rgba(217,95,26,.22);
+
+      /* Texto */
+      --tx:    #181810;
+      --tx2:   #5A5A52;
+      --tx3:   #9A9A90;
+      --txw:   #FFFFFF;
+
+      /* Bordas */
+      --bdr:   rgba(24,24,16,.10);
+      --bdr2:  rgba(24,24,16,.16);
+
+      --fd:    'Space Grotesk', system-ui, sans-serif;
+      --fb:    'Inter', system-ui, sans-serif;
+      --mw:    1100px;
+      --r:     14px;
+      --sh:    0 1px 3px rgba(0,0,0,.08), 0 4px 16px rgba(0,0,0,.05);
+      --sh2:   0 2px 8px rgba(0,0,0,.08), 0 8px 32px rgba(0,0,0,.06);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:var(--fb);background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+
+    /* ── HEADER ── */
+    .hdr{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;align-items:center;transition:background .25s,box-shadow .25s}
+    .hdr.on{background:rgba(247,245,240,.94);box-shadow:0 1px 0 var(--bdr);backdrop-filter:blur(16px)}
+    .hdr-in{max-width:var(--mw);width:100%;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:32px}
+
+    /* Logo */
+    .logo{display:flex;align-items:center;gap:10px}
+    .logo-mark{width:38px;height:38px;flex-shrink:0}
+    .logo-tx{display:flex;flex-direction:column;line-height:1}
+    .logo-name{font-family:var(--fd);font-size:14px;font-weight:700;letter-spacing:-.02em;color:var(--g)}
+    .logo-sub{font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--tx3);margin-top:2px}
+
+    nav{display:flex;align-items:center;gap:26px}
+    nav a{font-size:13px;font-weight:500;color:var(--tx2);transition:color .15s}
+    nav a:hover{color:var(--g)}
+
+    .hdr-cta{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;background:var(--o);color:#fff;border-radius:100px;font-size:13px;font-weight:600;transition:background .15s,box-shadow .2s;white-space:nowrap}
+    .hdr-cta:hover{background:var(--ohi);box-shadow:0 4px 18px rgba(217,95,26,.35)}
+
+    /* ── HERO ── */
+    .hero{min-height:100vh;display:flex;align-items:center;padding:100px 24px 80px;position:relative;overflow:hidden;background:linear-gradient(160deg,#FFFFFF 0%,var(--bg) 55%,#EBF2ED 100%)}
+    .hero-dots{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(29,92,58,.06) 1.5px,transparent 1.5px);background-size:32px 32px;pointer-events:none}
+    .hero-blob{position:absolute;right:-180px;top:-120px;width:680px;height:680px;background:radial-gradient(circle,rgba(29,92,58,.07) 0%,transparent 65%);pointer-events:none}
+    .hero-in{position:relative;max-width:var(--mw);width:100%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border:1px solid var(--gbdr);border-radius:100px;background:var(--gl);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--gm);margin-bottom:22px}
+    .badge-dot{width:6px;height:6px;border-radius:50%;background:var(--gm);animation:blink 2.2s ease infinite}
+    @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+    h1{font-family:var(--fd);font-size:clamp(40px,5.2vw,68px);font-weight:700;line-height:1.02;letter-spacing:-.035em;color:var(--tx);margin-bottom:18px}
+    h1 .accent{color:var(--g)}
+    .hero-desc{font-size:17px;line-height:1.65;color:var(--tx2);max-width:44ch;margin-bottom:30px}
+
+    .hero-acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .btn-o{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;background:var(--o);color:#fff;border-radius:100px;font-size:15px;font-weight:600;transition:background .15s,box-shadow .2s,transform .15s}
+    .btn-o:hover{background:var(--ohi);box-shadow:0 6px 28px rgba(217,95,26,.38);transform:translateY(-1px)}
+    .btn-g{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border:1.5px solid var(--gbdr);border-radius:100px;font-size:15px;font-weight:500;color:var(--g);background:var(--gl);transition:background .15s,border-color .15s}
+    .btn-g:hover{background:#d4ebda;border-color:var(--gm)}
+
+    .hero-stats{display:flex;gap:28px;margin-top:40px;padding-top:28px;border-top:1px solid var(--bdr);flex-wrap:wrap}
+    .st{display:flex;flex-direction:column;gap:3px}
+    .st-val{font-family:var(--fd);font-size:22px;font-weight:700;color:var(--g);letter-spacing:-.03em}
+    .st-lbl{font-size:11px;color:var(--tx3)}
+    .st-sep{width:1px;height:30px;background:var(--bdr);align-self:center}
+
+    /* Pest grid (hero right) */
+    .pest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .pest-card{background:var(--bg1);border:1px solid var(--bdr);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh);transition:box-shadow .2s,transform .2s}
+    .pest-card:hover{box-shadow:var(--sh2);transform:translateY(-3px)}
+    .pest-card.hl{border-color:var(--gbdr);background:linear-gradient(140deg,var(--gl),#fff)}
+    .pest-ico{width:46px;height:46px;border-radius:13px;background:var(--gl);border:1px solid var(--gbdr);display:grid;place-items:center}
+    .pest-ico svg{width:22px;height:22px;color:var(--g)}
+    .pest-name{font-family:var(--fd);font-size:15px;font-weight:600;color:var(--tx)}
+    .pest-tag{font-size:12px;color:var(--tx2);line-height:1.5}
+
+    /* ── TRUST BAR ── */
+    .trust-bar{background:var(--g);padding:18px 24px}
+    .trust-in{max-width:var(--mw);margin:0 auto;display:flex;align-items:center;justify-content:center;gap:28px;flex-wrap:wrap}
+    .trust-item{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:rgba(255,255,255,.88)}
+    .trust-item svg{width:13px;height:13px;color:rgba(255,255,255,.7);flex-shrink:0}
+    .trust-sep{width:1px;height:18px;background:rgba(255,255,255,.2)}
+
+    /* ── SECTIONS ── */
+    .sec{padding:96px 24px}
+    .sec-in{max-width:var(--mw);margin:0 auto}
+    .sec-alt{background:var(--bg1)}
+    .eye{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--gm);margin-bottom:12px}
+    .sec-h{font-family:var(--fd);font-size:clamp(28px,3.8vw,44px);font-weight:700;letter-spacing:-.03em;line-height:1.07;color:var(--tx)}
+    .sec-d{font-size:16px;line-height:1.65;color:var(--tx2);max-width:50ch;margin-top:12px}
+
+    /* ── SERVICES ── */
+    .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:48px}
+    .svc-card{background:var(--bg1);border:1px solid var(--bdr);border-radius:20px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh);transition:box-shadow .2s,transform .2s,border-color .2s;position:relative}
+    .svc-card:hover{box-shadow:var(--sh2);transform:translateY(-4px);border-color:var(--gbdr)}
+    .svc-card.featured{border-color:var(--gbdr);background:linear-gradient(145deg,var(--gl),#fff)}
+    .svc-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:3px 12px;background:var(--o);color:#fff;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+    .svc-ico{width:50px;height:50px;border-radius:14px;background:var(--gl);border:1px solid var(--gbdr);display:grid;place-items:center}
+    .svc-ico svg{width:24px;height:24px;color:var(--g)}
+    .svc-name{font-family:var(--fd);font-size:17px;font-weight:600;color:var(--tx);letter-spacing:-.02em}
+    .svc-desc{font-size:13px;line-height:1.6;color:var(--tx2)}
+    .svc-pests{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+    .chip{padding:3px 9px;background:var(--bg2);border:1px solid var(--bdr);border-radius:100px;font-size:10px;font-weight:500;color:var(--tx2)}
+
+    /* ── SEGMENTS ── */
+    .seg-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
+    .seg-card{background:var(--bg1);border:1.5px solid var(--bdr);border-radius:18px;padding:26px 22px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sh);transition:box-shadow .2s,border-color .2s,transform .2s}
+    .seg-card:hover{box-shadow:var(--sh2);border-color:var(--gbdr);transform:translateY(-3px)}
+    .seg-ico{width:44px;height:44px;border-radius:12px;background:var(--gl);border:1px solid var(--gbdr);display:grid;place-items:center}
+    .seg-ico svg{width:22px;height:22px;color:var(--g)}
+    .seg-name{font-family:var(--fd);font-size:15px;font-weight:600;color:var(--tx)}
+    .seg-desc{font-size:12px;line-height:1.55;color:var(--tx2)}
+
+    /* ── STATS ── */
+    .stats-sec{background:var(--g);padding:60px 24px}
+    .stats-grid{max-width:var(--mw);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+    .stat-val{font-family:var(--fd);font-size:40px;font-weight:700;color:#fff;letter-spacing:-.04em;line-height:1}
+    .stat-lbl{font-size:13px;color:rgba(255,255,255,.7);margin-top:6px}
+
+    /* ── CTA BANNER ── */
+    .cta-sec{padding:80px 24px}
+    .cta-box{max-width:var(--mw);margin:0 auto;background:linear-gradient(145deg,var(--g) 0%,#2a7a4e 100%);border-radius:24px;padding:56px 52px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap;position:relative;overflow:hidden}
+    .cta-box::before{content:'';position:absolute;right:-80px;top:-80px;width:360px;height:360px;background:radial-gradient(circle,rgba(255,255,255,.07) 0%,transparent 65%);pointer-events:none}
+    .cta-text h2{font-family:var(--fd);font-size:clamp(24px,3vw,36px);font-weight:700;letter-spacing:-.03em;color:#fff;line-height:1.1;margin-bottom:10px}
+    .cta-text p{font-size:15px;color:rgba(255,255,255,.75);line-height:1.6;max-width:44ch}
+    .cta-acts{display:flex;flex-direction:column;gap:12px;align-items:flex-end;flex-shrink:0}
+    .btn-w{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;background:#fff;color:var(--g);border-radius:100px;font-size:15px;font-weight:700;transition:background .15s,transform .15s}
+    .btn-w:hover{background:#F0FAF4;transform:translateY(-1px)}
+    .cta-phones{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    .phone-lnk{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border:1.5px solid rgba(255,255,255,.28);border-radius:100px;font-size:13px;font-weight:500;color:rgba(255,255,255,.85);transition:border-color .15s,background .15s}
+    .phone-lnk:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.08)}
+    .phone-lnk svg{width:13px;height:13px;opacity:.7}
+
+    /* ── FOOTER ── */
+    footer{background:var(--tx);padding:52px 24px 28px}
+    .ft-in{max-width:var(--mw);margin:0 auto}
+    .ft-top{display:flex;justify-content:space-between;gap:48px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+    .ft-desc{font-size:13px;color:rgba(255,255,255,.45);line-height:1.65;margin-top:14px;max-width:28ch}
+    .ft-soc{display:flex;gap:8px;margin-top:18px}
+    .soc-btn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:grid;place-items:center;color:rgba(255,255,255,.5);transition:border-color .15s,color .15s}
+    .soc-btn:hover{border-color:rgba(255,255,255,.4);color:#fff}
+    .soc-btn svg{width:14px;height:14px}
+    .ft-col h4{font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:14px}
+    .ft-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+    .ft-col ul a,.ft-col ul span{font-size:13px;color:rgba(255,255,255,.55);transition:color .15s}
+    .ft-col ul a:hover{color:#fff}
+    .ft-ci{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:rgba(255,255,255,.55);margin-bottom:8px}
+    .ft-ci svg{width:13px;height:13px;flex-shrink:0;margin-top:2px;color:var(--gm)}
+    .ft-bot{display:flex;justify-content:space-between;align-items:center;padding-top:24px;font-size:11px;color:rgba(255,255,255,.3);flex-wrap:wrap;gap:10px}
+
+    /* ── WA FLOAT ── */
+    .wa-float{position:fixed;bottom:24px;right:24px;z-index:200;display:flex;align-items:center;gap:10px;padding:12px 20px 12px 14px;border-radius:100px;background:#25D366;color:#fff;font-size:13px;font-weight:600;box-shadow:0 4px 24px rgba(37,211,102,.45);animation:wa-pulse 2.5s cubic-bezier(.4,0,.6,1) infinite;transition:transform .2s}
+    .wa-float:hover{transform:scale(1.04)}
+    .wa-float svg{width:22px;height:22px;fill:#fff;flex-shrink:0}
+    @keyframes wa-pulse{0%{box-shadow:0 4px 24px rgba(37,211,102,.45)}70%{box-shadow:0 4px 24px rgba(37,211,102,.45),0 0 0 14px rgba(37,211,102,0)}100%{box-shadow:0 4px 24px rgba(37,211,102,.45),0 0 0 0 rgba(37,211,102,0)}}
+
+    /* ── REVEAL ── */
+    .rv{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+    .rv.in{opacity:1;transform:none}
+    .rv-s>*{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+    .rv-s.in>*:nth-child(1){opacity:1;transform:none;transition-delay:.00s}
+    .rv-s.in>*:nth-child(2){opacity:1;transform:none;transition-delay:.07s}
+    .rv-s.in>*:nth-child(3){opacity:1;transform:none;transition-delay:.14s}
+    .rv-s.in>*:nth-child(4){opacity:1;transform:none;transition-delay:.21s}
+    .rv-s.in>*:nth-child(5){opacity:1;transform:none;transition-delay:.28s}
+    .rv-s.in>*:nth-child(6){opacity:1;transform:none;transition-delay:.35s}
+
+    @media(max-width:1024px){
+      .hero-in{grid-template-columns:1fr;gap:48px}
+      .pest-grid{grid-template-columns:repeat(2,1fr)}
+      .svc-grid{grid-template-columns:repeat(2,1fr)}
+      .seg-grid{grid-template-columns:repeat(2,1fr)}
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+      .cta-acts{align-items:flex-start}
+      .cta-phones{justify-content:flex-start}
+    }
+    @media(max-width:640px){
+      .sec{padding:64px 20px}
+      nav,.hdr-cta{display:none}
+      .svc-grid{grid-template-columns:1fr}
+      .seg-grid{grid-template-columns:repeat(2,1fr)}
+      .stats-grid{grid-template-columns:repeat(2,1fr)}
+      .cta-box{padding:36px 28px}
+      .cta-acts{width:100%}
+      .trust-sep{display:none}
+      .wa-float .wa-label{display:none}
+      .wa-float{padding:14px}
+    }
+    @media(prefers-reduced-motion:reduce){.rv,.rv-s>*{opacity:1!important;transform:none!important}*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</helmet>
+
+<!-- HEADER -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a href="#" class="logo" aria-label="Hometown Dedetizadora">
+      <!-- Logo: casa com escudo integrado -->
+      <svg class="logo-mark" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="38" height="38" rx="10" fill="#E6F3EC"/>
+        <path d="M19 8L7 15.5V30h8v-7h8v7h8V15.5L19 8Z" fill="#1D5C3A" opacity=".18"/>
+        <path d="M19 9L8 16v13h7v-6h8v6h7V16L19 9Z" stroke="#1D5C3A" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M19 9L8 16" stroke="#1D5C3A" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M19 9L30 16" stroke="#1D5C3A" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="25" cy="23" r="6" fill="#1D5C3A"/>
+        <path d="M22.5 23l1.5 1.5 2.5-2.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="logo-tx">
+        <span class="logo-name">HOMETOWN</span>
+        <span class="logo-sub">Dedetizadora</span>
+      </div>
+    </a>
+    <nav aria-label="Navegação">
+      <a href="#servicos">Serviços</a>
+      <a href="#atendemos">Atendemos</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a href="https://wa.me/5561992020606?text=Ol%C3%A1%21+Quero+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="hdr-cta">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.122 1.528 5.857L.057 23.884a.75.75 0 0 0 .926.93l6.163-1.448A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.95 0-3.773-.524-5.338-1.438l-.379-.224-3.937.924.96-3.853-.247-.393A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      Orçamento grátis
+    </a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-dots" aria-hidden="true"></div>
+  <div class="hero-blob" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div>
+      <div class="badge rv"><span class="badge-dot"></span>Brasília &amp; Anápolis · Desde 2016</div>
+      <h1 class="rv">
+        Seu lar<br><span class="accent">protegido.</span><br>Pragas, nunca mais.
+      </h1>
+      <p class="hero-desc rv">Controle integrado de pragas com produtos certificados pela ANVISA. Seguro para sua família, seus pets e o meio ambiente.</p>
+      <div class="hero-acts rv">
+        <a href="https://wa.me/5561992020606?text=Ol%C3%A1%21+Quero+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-o">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.122 1.528 5.857L.057 23.884a.75.75 0 0 0 .926.93l6.163-1.448A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.95 0-3.773-.524-5.338-1.438l-.379-.224-3.937.924.96-3.853-.247-.393A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Solicitar orçamento
+        </a>
+        <a href="#servicos" class="btn-g">
+          Ver serviços
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-stats rv">
+        <div class="st"><span class="st-val">ANVISA</span><span class="st-lbl">Certificados</span></div>
+        <div class="st-sep"></div>
+        <div class="st"><span class="st-val">+9 anos</span><span class="st-lbl">Experiência</span></div>
+        <div class="st-sep"></div>
+        <div class="st"><span class="st-val">Garantia</span><span class="st-lbl">Em todos os serviços</span></div>
+      </div>
+    </div>
+
+    <!-- Pest cards -->
+    <div class="pest-grid rv-s">
+      <div class="pest-card hl">
+        <div class="pest-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14" rx="5" ry="4"/><path d="M7 10c0-2.2 1.8-4 5-4s5 1.8 5 4"/><path d="M5 12L2 10M19 12l3-2M5 15l-2 2M19 15l2 2M8 18l-1 2M16 18l1 2"/></svg>
+        </div>
+        <div class="pest-name">Baratas &amp; Insetos</div>
+        <div class="pest-tag">Eliminação total de rasteiros e voadores</div>
+      </div>
+      <div class="pest-card">
+        <div class="pest-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.5 0-3 .8-3 2.5 0 1 .5 1.8 1 2.5L8 10H6l-2 3h4v2H4l1 4h14l1-4h-4v-2h4l-2-3h-2l-2-2c.5-.7 1-1.5 1-2.5C15 3.8 13.5 3 12 3z"/></svg>
+        </div>
+        <div class="pest-name">Cupins</div>
+        <div class="pest-tag">Efeito de transferência — elimina a rainha</div>
+      </div>
+      <div class="pest-card">
+        <div class="pest-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9" rx="4" ry="3"/><path d="M8 12c-3 1-5 3-5 5h18c0-2-2-4-5-5"/><path d="M4 20c0-1 1-2 2-2M20 20c0-1-1-2-2-2"/></svg>
+        </div>
+        <div class="pest-name">Roedores</div>
+        <div class="pest-tag">Controle completo de ratos e ratazanas</div>
+      </div>
+      <div class="pest-card">
+        <div class="pest-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 0 1 0 20A10 10 0 0 1 12 2z"/><path d="M8 9h.01M16 9h.01"/><path d="M9 14s1 1.5 3 1.5 3-1.5 3-1.5"/></svg>
+        </div>
+        <div class="pest-name">Sanitização</div>
+        <div class="pest-tag">Vírus, bactérias e fungos — aprovado MS</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-in">
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      Certificado ANVISA
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      Vigilância Sanitária
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      Garantia em todos os serviços
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      Equipe NR-33 · NR-35
+    </div>
+    <div class="trust-sep"></div>
+    <div class="trust-item">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      Seguro para pets &amp; crianças
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="sec" id="servicos">
+  <div class="sec-in">
+    <div class="rv">
+      <p class="eye">Especialidades</p>
+      <h2 class="sec-h">O que eliminamos</h2>
+      <p class="sec-d">Controle integrado com produtos de baixa toxicidade, registrados e aprovados pela ANVISA.</p>
+    </div>
+    <div class="svc-grid rv-s">
+      <article class="svc-card featured">
+        <span class="svc-badge">Mais solicitado</span>
+        <div class="svc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="14" rx="5" ry="4"/><path d="M7 10c0-2.2 1.8-4 5-4s5 1.8 5 4"/><path d="M5 12L2 10M19 12l3-2M5 15l-2 2M19 15l2 2M8 18l-1 2M16 18l1 2"/></svg>
+        </div>
+        <div class="svc-name">Desinsetização</div>
+        <div class="svc-desc">Elimina insetos rasteiros e voadores por pulverização, gel e atomização.</div>
+        <div class="svc-pests">
+          <span class="chip">Baratas</span><span class="chip">Formigas</span><span class="chip">Pulgas</span><span class="chip">Carrapatos</span><span class="chip">Aranhas</span>
+        </div>
+      </article>
+      <article class="svc-card">
+        <div class="svc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c-1.5 0-3 .8-3 2.5 0 1 .5 1.8 1 2.5L8 10H6l-2 3h4v2H4l1 4h14l1-4h-4v-2h4l-2-3h-2l-2-2c.5-.7 1-1.5 1-2.5C15 3.8 13.5 3 12 3z"/></svg>
+        </div>
+        <div class="svc-name">Descupinização</div>
+        <div class="svc-desc">Efeito de transferência — operárias contaminam a rainha, eliminando a colônia por completo.</div>
+        <div class="svc-pests">
+          <span class="chip">Cupim de madeira</span><span class="chip">Cupim subterrâneo</span>
+        </div>
+      </article>
+      <article class="svc-card">
+        <div class="svc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9" rx="4" ry="3"/><path d="M8 12c-3 1-5 3-5 5h18c0-2-2-4-5-5"/><path d="M4 20c0-1 1-2 2-2M20 20c0-1-1-2-2-2"/></svg>
+        </div>
+        <div class="svc-name">Desratização</div>
+        <div class="svc-desc">Iscas estratégicas em caixas próprias e polvilhamento para controle completo de roedores.</div>
+        <div class="svc-pests">
+          <span class="chip">Ratazanas</span><span class="chip">Camundongos</span><span class="chip">Ratos de telhado</span>
+        </div>
+      </article>
+      <article class="svc-card">
+        <div class="svc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg>
+        </div>
+        <div class="svc-name">Sanitização</div>
+        <div class="svc-desc">Combate bactérias, vírus, ácaros e fungos — combate alergias e doenças respiratórias.</div>
+        <div class="svc-pests">
+          <span class="chip">Covid-19</span><span class="chip">Ácaros</span><span class="chip">Fungos</span><span class="chip">Bactérias</span>
+        </div>
+      </article>
+      <article class="svc-card">
+        <div class="svc-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <div class="svc-name">Dedetização</div>
+        <div class="svc-desc">Tratamento preventivo e corretivo com laudo técnico e certificado de aplicação.</div>
+        <div class="svc-pests">
+          <span class="chip">Escorpiões</span><span class="chip">Lacraias</span><span class="chip">Barbeiros</span><span class="chip">Traças</span>
+        </div>
+      </article>
+      <article class="svc-card" style="border:2px dashed var(--bdr);box-shadow:none;background:var(--bg);display:flex;align-items:center;justify-content:center;text-align:center;gap:8px;flex-direction:column;padding:40px 24px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:32px;height:32px;color:var(--tx3)"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <div class="svc-name" style="font-size:15px;color:var(--tx2)">Outro tipo de praga?</div>
+        <a href="https://wa.me/5561992020606?text=Oi%21+Preciso+de+ajuda+com..." target="_blank" rel="noopener noreferrer" class="btn-o" style="font-size:13px;padding:10px 20px;margin-top:4px">Fale conosco</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SEGMENTS -->
+<section class="sec sec-alt" id="atendemos">
+  <div class="sec-in">
+    <div class="rv">
+      <p class="eye">Para quem atendemos</p>
+      <h2 class="sec-h">Residencial, comercial<br>e industrial</h2>
+      <p class="sec-d">Soluções específicas para cada tipo de ambiente, com segurança e eficácia comprovadas.</p>
+    </div>
+    <div class="seg-grid rv-s">
+      <div class="seg-card">
+        <div class="seg-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        </div>
+        <div class="seg-name">Residências</div>
+        <div class="seg-desc">Tratamento seguro para a família toda, incluindo pets. Reentrada após secagem do produto.</div>
+      </div>
+      <div class="seg-card">
+        <div class="seg-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div class="seg-name">Condomínios</div>
+        <div class="seg-desc">Programa periódico com cronograma e aplicações automáticas em áreas comuns.</div>
+      </div>
+      <div class="seg-card">
+        <div class="seg-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M9 21V7l3-4 3 4v14M5 21V11l4-2M19 21V11l-4-2"/></svg>
+        </div>
+        <div class="seg-name">Comércio &amp; Empresas</div>
+        <div class="seg-desc">Sem evacuação de funcionários. Serviço discreto e sem interrupção das atividades.</div>
+      </div>
+      <div class="seg-card">
+        <div class="seg-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+        </div>
+        <div class="seg-name">Escolas &amp; Hospitais</div>
+        <div class="seg-desc">Produtos aprovados pela ANVISA. Reentrada em ~1h após o produto secar.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-sec">
+  <div class="stats-grid rv-s">
+    <div><div class="stat-val">2016</div><div class="stat-lbl">Fundada em Brasília</div></div>
+    <div><div class="stat-val">ANVISA</div><div class="stat-lbl">Certificação nacional</div></div>
+    <div><div class="stat-val">2</div><div class="stat-lbl">Cidades atendidas</div></div>
+    <div><div class="stat-val">100%</div><div class="stat-lbl">Serviços com garantia</div></div>
+  </div>
+</div>
+
+<!-- NOSSA HISTÓRIA -->
+<section class="sec" id="historia">
+  <div class="sec-in">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center" class="rv hist-grid">
+      <!-- Left: story -->
+      <div>
+        <p class="eye">Nossa História</p>
+        <h2 class="sec-h">Nascemos nos EUA,<br>crescemos no Brasil.</h2>
+        <p class="sec-d" style="margin-bottom:32px">Fundada em 2016, a Hometown trouxe da Flórida para Brasília um método único de controle de pragas — onde o clima tropical e as espécies de insetos são bem semelhantes às do Brasil.</p>
+
+        <!-- Timeline -->
+        <div style="display:flex;flex-direction:column;gap:0">
+          <div style="display:flex;gap:20px;align-items:flex-start">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--g);display:grid;place-items:center;flex-shrink:0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9.5z"/></svg>
+              </div>
+              <div style="width:2px;flex:1;min-height:40px;background:var(--gbdr);margin:4px 0"></div>
+            </div>
+            <div style="padding-bottom:28px">
+              <div style="font-family:var(--fd);font-size:13px;font-weight:600;color:var(--g);margin-bottom:4px">2016 · Fundação</div>
+              <div style="font-size:14px;line-height:1.6;color:var(--tx2)">Empresa criada em Brasília com método trazido diretamente da Flórida, EUA — onde o fundador acumulou experiência prática em campo.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:20px;align-items:flex-start">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--g);display:grid;place-items:center;flex-shrink:0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div style="width:2px;flex:1;min-height:40px;background:var(--gbdr);margin:4px 0"></div>
+            </div>
+            <div style="padding-bottom:28px">
+              <div style="font-family:var(--fd);font-size:13px;font-weight:600;color:var(--g);margin-bottom:4px">Equipe técnica especializada</div>
+              <div style="font-size:14px;line-height:1.6;color:var(--tx2)">Biólogo responsável técnico capacita permanentemente a equipe em biologia dos insetos e estratégias atualizadas de controle.</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:20px;align-items:flex-start">
+            <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0">
+              <div style="width:36px;height:36px;border-radius:50%;background:var(--g);display:grid;place-items:center;flex-shrink:0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+              </div>
+            </div>
+            <div>
+              <div style="font-family:var(--fd);font-size:13px;font-weight:600;color:var(--g);margin-bottom:4px">Certificações &amp; expansão</div>
+              <div style="font-size:14px;line-height:1.6;color:var(--tx2)">Certificados pela ANVISA, Vigilância Sanitária, CRBio e Secretaria do Meio Ambiente. Hoje atendemos Brasília e Anápolis.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: feature cards -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div style="background:var(--g);border-radius:20px;padding:28px 22px;display:flex;flex-direction:column;gap:10px;grid-column:1/-1">
+          <div style="font-family:var(--fd);font-size:32px;font-weight:700;color:#fff;letter-spacing:-.04em;line-height:1">Flórida → Brasil</div>
+          <div style="font-size:13px;color:rgba(255,255,255,.75);line-height:1.55;max-width:36ch">Clima tropical semelhante ao Brasil — a experiência americana aplicada no combate às pragas locais.</div>
+        </div>
+        <div style="background:var(--bg1);border:1px solid var(--bdr);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh)">
+          <div style="width:40px;height:40px;border-radius:11px;background:var(--gl);border:1px solid var(--gbdr);display:grid;place-items:center">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </div>
+          <div style="font-family:var(--fd);font-size:14px;font-weight:600;color:var(--tx)">Biólogo<br>responsável</div>
+          <div style="font-size:11px;color:var(--tx2);line-height:1.5">Responsável técnico com formação científica em biologia dos insetos.</div>
+        </div>
+        <div style="background:var(--bg1);border:1px solid var(--bdr);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh)">
+          <div style="width:40px;height:40px;border-radius:11px;background:var(--gl);border:1px solid var(--gbdr);display:grid;place-items:center">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="var(--g)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div style="font-family:var(--fd);font-size:14px;font-weight:600;color:var(--tx)">NR-33<br>NR-35</div>
+          <div style="font-size:11px;color:var(--tx2);line-height:1.5">Normas reguladoras e RDC 52/2009 rigorosamente seguidas.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  @media(max-width:900px){.hist-grid{grid-template-columns:1fr!important;gap:40px!important}}
+</style>
+
+<!-- CTA BANNER -->
+<section class="cta-sec" id="contato">
+  <div class="cta-box rv">
+    <div class="cta-text">
+      <h2>Solicite seu orçamento<br>agora mesmo</h2>
+      <p>Atendimento rápido pelo WhatsApp. Brasília DF e Anápolis GO. Aceitamos cartão, débito e Pix.</p>
+    </div>
+    <div class="cta-acts">
+      <a href="https://wa.me/5561992020606?text=Ol%C3%A1%21+Quero+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn-w">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.122 1.528 5.857L.057 23.884a.75.75 0 0 0 .926.93l6.163-1.448A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.95 0-3.773-.524-5.338-1.438l-.379-.224-3.937.924.96-3.853-.247-.393A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        Falar no WhatsApp
+      </a>
+      <div class="cta-phones">
+        <a href="https://wa.me/5561992020606" target="_blank" rel="noopener noreferrer" class="phone-lnk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.81-.81a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17.92z"/></svg>
+          DF · (61) 9 9202-0606
+        </a>
+        <a href="https://wa.me/5562981832486" target="_blank" rel="noopener noreferrer" class="phone-lnk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.81-.81a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17.92z"/></svg>
+          Anápolis · (62) 9 8183-2486
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-in">
+    <div class="ft-top">
+      <div>
+        <a href="#" class="logo" aria-label="Hometown Dedetizadora">
+          <svg style="width:34px;height:34px;flex-shrink:0" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <rect width="38" height="38" rx="10" fill="rgba(29,92,58,.25)"/>
+            <path d="M19 9L8 16v13h7v-6h8v6h7V16L19 9Z" stroke="#2E7D54" stroke-width="1.5" stroke-linejoin="round"/>
+            <circle cx="25" cy="23" r="6" fill="#2E7D54"/>
+            <path d="M22.5 23l1.5 1.5 2.5-2.5" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="logo-tx">
+            <span class="logo-name" style="color:#fff">HOMETOWN</span>
+            <span class="logo-sub" style="color:rgba(255,255,255,.4)">Dedetizadora</span>
+          </div>
+        </a>
+        <p class="ft-desc">Controle integrado de pragas com segurança, eficácia e respeito ao meio ambiente desde 2016.</p>
+        <div class="ft-soc">
+          <a href="https://www.instagram.com/hometowndedetizadora/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="soc-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="https://wa.me/5561992020606" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="soc-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.122 1.528 5.857L.057 23.884a.75.75 0 0 0 .926.93l6.163-1.448A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.95 0-3.773-.524-5.338-1.438l-.379-.224-3.937.924.96-3.853-.247-.393A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="ft-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Desinsetização</a></li>
+          <li><a href="#servicos">Descupinização</a></li>
+          <li><a href="#servicos">Desratização</a></li>
+          <li><a href="#servicos">Sanitização</a></li>
+          <li><a href="#servicos">Dedetização</a></li>
+        </ul>
+      </div>
+      <div class="ft-col">
+        <h4>Contato</h4>
+        <ul>
+          <li>
+            <div class="ft-ci">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              Brasília, DF &amp; Anápolis, GO
+            </div>
+          </li>
+          <li>
+            <div class="ft-ci">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.81-.81a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17.92z"/></svg>
+              <a href="tel:5561992020606">(61) 9 9202-0606 — DF</a>
+            </div>
+          </li>
+          <li>
+            <div class="ft-ci">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.81-.81a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 17.92z"/></svg>
+              <a href="tel:5562981832486">(62) 9 8183-2486 — Anápolis</a>
+            </div>
+          </li>
+          <li>
+            <div class="ft-ci">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <a href="mailto:hometowndedetizadora@gmail.com">hometowndedetizadora@gmail.com</a>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="ft-bot">
+      <span>© 2026 Hometown Dedetizadora. Todos os direitos reservados.</span>
+      <span>Crédito, Débito e Pix</span>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a href="https://wa.me/5561992020606?text=Ol%C3%A1%21+Quero+solicitar+um+or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Fale pelo WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.125.555 4.122 1.528 5.857L.057 23.884a.75.75 0 0 0 .926.93l6.163-1.448A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.95 0-3.773-.524-5.338-1.438l-.379-.224-3.937.924.96-3.853-.247-.393A9.956 9.956 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+  <span class="wa-label">Solicitar orçamento</span>
+</a>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const hdr = document.getElementById('hdr');
+    if (hdr) {
+      window.addEventListener('scroll', () => {
+        hdr.classList.toggle('on', window.scrollY > 10);
+      }, { passive: true });
+    }
+
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          obs.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -28px 0px' });
+
+    document.querySelectorAll('.rv, .rv-s').forEach(el => obs.observe(el));
+  }
+}
+</script>
+</body>
+</html>
